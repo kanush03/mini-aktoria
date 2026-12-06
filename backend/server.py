@@ -165,9 +165,13 @@ def tick():
 
 
 def learn_from_takeovers():
-    episodes = db.load_episodes(outcomes=("success", "handed_back"))
+    raw = db.load_episodes(outcomes=("success", "handed_back"))
+    episodes = [
+        ep for ep in raw
+        if any(st["state"]["x"] > ep["world"]["wall_x"] + 0.2 for st in ep["steps"])
+    ]
     if len(episodes) < MIN_DEMOS_TO_LEARN:
-        log_event(f"Need at least {MIN_DEMOS_TO_LEARN} takeovers to learn from "
+        log_event(f"Need at least {MIN_DEMOS_TO_LEARN} takeovers driven past the wall "
                   f"(you have {len(episodes)})", "warn")
         return
     policy = KNNPolicy().fit(episodes, source="your takeovers")

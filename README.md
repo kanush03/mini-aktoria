@@ -124,3 +124,7 @@ python -m pytest
 - Runs as a 2D single-machine simulation rather than on physical robots or ROS 2.
 - Models one operator controlling three robots with single-wall obstacles.
 - Uses k-NN behavioral cloning intentionally for fast, data-efficient recovery from 3+ demonstrations without requiring GPU training.
+
+
+Linkedin profile - www.linkedin.com/in/kanush-sachdeva-5b63a9274
+Github profile - https://github.com/kanush03
